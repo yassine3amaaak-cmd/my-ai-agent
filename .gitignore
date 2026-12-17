@@ -1,0 +1,9 @@
+.env
+*.env
+local.properties
+.gradle/
+build/
+*/build/
+*.apk
+.venv/
+__pycache__/

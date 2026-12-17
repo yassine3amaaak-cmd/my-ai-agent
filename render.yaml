@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: my-ai-agent
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: OPENAI_API_BASE
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: MODEL_NAME
+        sync: false
+      - key: AUTH_DISABLED
+        value: "false"
+      - key: PORT
+        value: "10000"
