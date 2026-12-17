@@ -43,7 +43,13 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           AGENT_SERVER_URL: ${{ secrets.AGENT_SERVER_URL }}
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew --no-daemon --stacktrace assembleDebug && exit 0
+            echo "Gradle attempt ${attempt} failed; waiting before retry..."
+            sleep 30
+          done
+          exit 1
 
       - name: Upload app-debug.apk
         uses: actions/upload-artifact@v4
